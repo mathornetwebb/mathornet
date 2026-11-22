@@ -26,8 +26,68 @@ export default function RichTextBlock({
   const [linkText, setLinkText] = useState('');
   const [linkUrl, setLinkUrl] = useState('');
   const [isEditingExistingLink, setIsEditingExistingLink] = useState(false);
+  const [cursorInLink, setCursorInLink] = useState(false);
   const savedSelectionRef = useRef<Range | null>(null);
   const currentLinkNodeRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Helper: find all <a> elements containing or intersecting the current selection inside this editor
+  const findLinksInSelection = (range: Range | null): HTMLAnchorElement[] => {
+    if (!editorRef.current || !range) return [];
+    const found: HTMLAnchorElement[] = [];
+
+    // Check ancestors of startContainer / endContainer / commonAncestorContainer
+    const checkAncestor = (startNode: Node | null) => {
+      let node: Node | null = startNode;
+      while (node && node !== editorRef.current) {
+        if (node.nodeName === 'A' && !found.includes(node as HTMLAnchorElement)) {
+          found.push(node as HTMLAnchorElement);
+          break;
+        }
+        node = node.parentNode;
+      }
+    };
+
+    checkAncestor(range.startContainer);
+    checkAncestor(range.endContainer);
+
+    // Also check any <a> elements inside the editor that intersect the range
+    const allAnchors = editorRef.current.querySelectorAll('a');
+    allAnchors.forEach((a) => {
+      try {
+        if (range.intersectsNode(a) && !found.includes(a)) {
+          found.push(a);
+        }
+      } catch {
+        // Ignore cross-node errors
+      }
+    });
+
+    return found;
+  };
+
+  // Unwrap an <a> element while keeping its text/children intact
+  const unwrapAnchor = (anchor: HTMLAnchorElement) => {
+    const parent = anchor.parentNode;
+    if (!parent) return;
+    while (anchor.firstChild) {
+      parent.insertBefore(anchor.firstChild, anchor);
+    }
+    parent.removeChild(anchor);
+  };
+
+  const updateCursorLinkState = () => {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || !editorRef.current) {
+      setCursorInLink(false);
+      return;
+    }
+    const range = selection.getRangeAt(0);
+    if (!editorRef.current.contains(range.commonAncestorContainer)) {
+      setCursorInLink(false);
+      return;
+    }
+    setCursorInLink(findLinksInSelection(range).length > 0);
+  };
 
   // Quick link suggestions for internal pages
   const quickLinks = [
@@ -51,19 +111,12 @@ export default function RichTextBlock({
   const openLinkModal = () => {
     const selection = window.getSelection();
     if (selection && selection.rangeCount > 0) {
-      savedSelectionRef.current = selection.getRangeAt(0).cloneRange();
-      
-      // Check if cursor is inside an existing anchor tag
-      let node: Node | null = selection.anchorNode;
-      let anchor: HTMLAnchorElement | null = null;
-      while (node && node !== editorRef.current) {
-        if (node.nodeName === 'A') {
-          anchor = node as HTMLAnchorElement;
-          break;
-        }
-        node = node.parentNode;
-      }
-      
+      const range = selection.getRangeAt(0).cloneRange();
+      savedSelectionRef.current = range;
+
+      const matchingLinks = findLinksInSelection(range);
+      const anchor = matchingLinks[0] || null;
+
       if (anchor) {
         currentLinkNodeRef.current = anchor;
         setIsEditingExistingLink(true);
@@ -155,12 +208,51 @@ export default function RichTextBlock({
 
   const removeLink = () => {
     if (currentLinkNodeRef.current) {
-      const text = document.createTextNode(currentLinkNodeRef.current.textContent || '');
-      currentLinkNodeRef.current.parentNode?.replaceChild(text, currentLinkNodeRef.current);
+      unwrapAnchor(currentLinkNodeRef.current);
+      currentLinkNodeRef.current = null;
+    } else if (savedSelectionRef.current) {
+      const links = findLinksInSelection(savedSelectionRef.current);
+      if (links.length > 0) {
+        links.forEach(unwrapAnchor);
+      } else {
+        const selection = window.getSelection();
+        if (selection) {
+          selection.removeAllRanges();
+          selection.addRange(savedSelectionRef.current);
+        }
+        document.execCommand('unlink', false);
+      }
     } else {
       document.execCommand('unlink', false);
     }
     setLinkModalOpen(false);
+    setIsEditingExistingLink(false);
+    setCursorInLink(false);
+    editorRef.current?.focus();
+    if (editorRef.current) {
+      onChange(editorRef.current.innerHTML);
+    }
+  };
+
+  // One-click unlink directly from the toolbar (works on cursor inside link OR highlighted text containing links)
+  const unlinkSelection = () => {
+    const selection = window.getSelection();
+    if (selection && selection.rangeCount > 0) {
+      const range = selection.getRangeAt(0);
+      const links = findLinksInSelection(range);
+      if (links.length > 0) {
+        links.forEach(unwrapAnchor);
+      } else {
+        document.execCommand('unlink', false);
+      }
+    } else if (currentLinkNodeRef.current) {
+      unwrapAnchor(currentLinkNodeRef.current);
+      currentLinkNodeRef.current = null;
+    }
+    setLinkModalOpen(false);
+    setIsEditingExistingLink(false);
+    setCursorInLink(false);
+    editorRef.current?.focus();
     if (editorRef.current) {
       onChange(editorRef.current.innerHTML);
     }
@@ -228,12 +320,32 @@ export default function RichTextBlock({
         
         <button
           type="button"
-          onClick={openLinkModal}
+          onMouseDown={(e) => {
+            e.preventDefault();
+            openLinkModal();
+          }}
           title="Infoga eller redigera länk"
           className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors"
         >
           <LinkIcon className="w-3.5 h-3.5" />
           <span>Länk</span>
+        </button>
+
+        <button
+          type="button"
+          onMouseDown={(e) => {
+            e.preventDefault();
+            unlinkSelection();
+          }}
+          title="Ta bort länk från markerad text (texten behålls)"
+          className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold border rounded-lg transition-colors ${
+            cursorInLink
+              ? 'text-red-700 bg-red-50 hover:bg-red-100 border-red-200 shadow-xs'
+              : 'text-slate-600 bg-white hover:text-red-600 hover:bg-red-50 border-slate-200 hover:border-red-200'
+          }`}
+        >
+          <Unlink className="w-3.5 h-3.5" />
+          <span>Ta bort länk</span>
         </button>
         
         <div className="flex-1" />
@@ -365,6 +477,8 @@ export default function RichTextBlock({
           contentEditable={true}
           suppressContentEditableWarning
           onClick={handleEditorClick}
+          onKeyUp={updateCursorLinkState}
+          onMouseUp={updateCursorLinkState}
           className={`w-full focus:outline-none min-h-[40px] empty:before:content-[attr(data-placeholder)] empty:before:text-slate-300 [&_a]:text-[#4d8e00] [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-[#64b000] [&_a]:decoration-2 [&_a]:font-semibold [&_a]:cursor-pointer hover:[&_a]:text-[#3b6d00] ${
             type === 'h2' ? 'text-4xl font-extrabold font-outfit !text-slate-900' :
             type === 'h3' ? 'text-xl font-bold font-outfit !text-slate-900' :

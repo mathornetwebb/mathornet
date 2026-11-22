@@ -2744,16 +2744,16 @@ body {
 }
 
 .pack-btn.active {
-    background: #f5ebe0;
-    border-color: #dcb37b;
+    background: rgba(163, 203, 124, 0.16);
+    border-color: var(--theme-green, #a3cb7c);
 }
 
 .pack-btn.active svg {
-    stroke: #dcb37b;
+    stroke: var(--theme-green, #a3cb7c);
 }
 
 .pack-btn.active .pack-label {
-    color: #dcb37b;
+    color: var(--theme-green, #a3cb7c);
 }
 
 .product-data-table {
@@ -2809,7 +2809,7 @@ body {
 }
 
 .accordion-header:hover {
-    color: #dcb37b;
+    color: var(--theme-green, #a3cb7c);
 }
 
 .accordion-header svg {
@@ -2821,7 +2821,7 @@ body {
 }
 
 .accordion-header.active {
-    color: #dcb37b;
+    color: var(--theme-green, #a3cb7c);
 }
 
 .accordion-header.active svg {
