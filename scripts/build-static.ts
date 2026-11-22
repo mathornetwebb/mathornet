@@ -436,7 +436,7 @@ ${ahalnaGridHtml}
                 <div class="featured-overlay" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.85) 100%);"></div>
                 <div class="featured-content" style="position: relative; z-index: 2; padding: clamp(2rem, 5vw, 3.5rem); color: #fff; max-width: 800px;">
                     <div class="featured-meta" style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem;">
-                        <span class="category" style="background: #64b000; color: #fff; padding: 5px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Utvald Nyhet</span>
+                        <span class="category" style="background: #a3cb7c; color: #fff; padding: 5px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Utvald Nyhet</span>
                         <span style="color: rgba(255,255,255,0.85); font-weight: 500; font-size: 0.95rem;">${dStr}</span>
                     </div>
                     <h2 style="font-size: clamp(1.85rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 0.75rem; color: #fff; line-height: 1.25; font-family: 'Outfit', sans-serif;">${featuredNews.title}</h2>
@@ -472,7 +472,7 @@ ${ahalnaGridHtml}
                             </div>
                             <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; color: #111827; line-height: 1.35; font-family: 'Outfit', sans-serif;">${n.title}</h3>
                             ${n.excerpt ? `<p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.6; font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${n.excerpt}</p>` : ''}
-                            <div style="display: flex; align-items: center; gap: 0.5rem; color: #4d8e00; font-weight: 700; font-size: 0.95rem; margin-top: auto; padding-top: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; color: #7aa353; font-weight: 700; font-size: 0.95rem; margin-top: auto; padding-top: 1rem;">
                                 <span>Läs hela artikeln</span>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                             </div>
@@ -539,6 +539,8 @@ ${ahalnaGridHtml}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
     <title>${p.title} | Mathörnet</title>
     <meta name="description" content="Köp ${p.title} från Mathörnet.">
     <meta property="og:title" content="${p.title} | Mathörnet">
@@ -757,7 +759,7 @@ ${(() => {
                 </div>
                 
                 <div style="text-align: center; margin-top: 3rem;">
-                    <a href="produkter" class="btn btn-primary" style="background: #64b000; color: white; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">Se alla produkter &rarr;</a>
+                    <a href="produkter" class="btn btn-primary" style="background: #a3cb7c; color: white; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">Se alla produkter &rarr;</a>
                 </div>
             </div>
         </section>
@@ -861,10 +863,10 @@ ${(() => {
             <div style="margin-top: 5rem; padding-top: 3.5rem; border-top: 1px solid #e5e7eb;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <span style="font-size: 0.85rem; font-weight: 700; color: #64b000; text-transform: uppercase; letter-spacing: 0.5px;">Fler artiklar</span>
+                        <span style="font-size: 0.85rem; font-weight: 700; color: #a3cb7c; text-transform: uppercase; letter-spacing: 0.5px;">Fler artiklar</span>
                         <h3 style="font-size: 1.75rem; font-weight: 800; color: #111827; font-family: 'Outfit', sans-serif; margin-top: 0.25rem;">Läs mer från Mathörnet</h3>
                     </div>
-                    <a href="nyheter" style="color: #64b000; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                    <a href="nyheter" style="color: #a3cb7c; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
                         <span>Visa alla nyheter</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                     </a>
@@ -881,7 +883,7 @@ ${(() => {
                             <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
                                 <span style="font-size: 0.8rem; color: #6b7280; margin-bottom: 0.5rem;">${oDateStr}</span>
                                 <h4 style="font-size: 1.2rem; font-weight: 700; color: #111827; line-height: 1.35; font-family: 'Outfit', sans-serif; margin-bottom: 0.5rem;">${o.title}</h4>
-                                <span style="color: #64b000; font-weight: 700; font-size: 0.9rem; margin-top: auto; display: inline-flex; align-items: center; gap: 4px;">Läs inlägg →</span>
+                                <span style="color: #a3cb7c; font-weight: 700; font-size: 0.9rem; margin-top: auto; display: inline-flex; align-items: center; gap: 4px;">Läs inlägg →</span>
                             </div>
                         </a>`;
                     }).join('')}
@@ -894,6 +896,8 @@ ${(() => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
     <title>${n.title} | Mathörnet</title>
     <meta name="description" content="${n.metaDescription || n.excerpt || ''}">
     <meta property="og:title" content="${n.title} | Mathörnet">
@@ -938,7 +942,7 @@ ${(() => {
             <article style="background: #ffffff; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; box-shadow: 0 4px 25px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05);">
                 <!-- Meta tags row -->
                 <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-                    <span style="background: rgba(100, 176, 0, 0.12); color: #4d8e00; padding: 4px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Nyhet</span>
+                    <span style="background: rgba(100, 176, 0, 0.12); color: #7aa353; padding: 4px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Nyhet</span>
                     <span style="display: inline-flex; align-items: center; gap: 0.4rem; color: #6b7280; font-size: 0.95rem; font-weight: 500;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
                         ${dateStr}
@@ -957,7 +961,7 @@ ${(() => {
 
                 <!-- Ingress / Excerpt (styled lead quote) -->
                 ${n.excerpt ? `
-                <div style="font-size: 1.25rem; line-height: 1.7; color: #374151; font-weight: 500; border-left: 4px solid #64b000; padding: 1.25rem 1.5rem; background: #fbfdf9; border-radius: 0 14px 14px 0; margin-bottom: 2.5rem;">
+                <div style="font-size: 1.25rem; line-height: 1.7; color: #374151; font-weight: 500; border-left: 4px solid #a3cb7c; padding: 1.25rem 1.5rem; background: #fbfdf9; border-radius: 0 14px 14px 0; margin-bottom: 2.5rem;">
                     ${n.excerpt}
                 </div>` : ''}
 
@@ -982,7 +986,7 @@ ${(() => {
                         </button>
                     </div>
 
-                    <a href="nyheter" style="display: inline-flex; align-items: center; gap: 0.4rem; color: #64b000; font-weight: 700; text-decoration: none; font-size: 0.95rem;">
+                    <a href="nyheter" style="display: inline-flex; align-items: center; gap: 0.4rem; color: #a3cb7c; font-weight: 700; text-decoration: none; font-size: 0.95rem;">
                         <span>Alla nyheter</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                     </a>
@@ -1028,7 +1032,7 @@ ${(() => {
                     </div>
                     <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5); line-height: 1.2;">${featuredRecipe.title}</h2>
                     <p style="font-size: 1.15rem; margin-bottom: 1rem; opacity: 0.95; text-shadow: 0 1px 5px rgba(0,0,0,0.5); max-width: 600px;">${featuredRecipe.description || ''}</p>
-                    <span class="btn" style="background: #64b000; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; width: fit-content; margin-top: 1.5rem;">Till receptet</span>
+                    <span class="btn" style="background: #a3cb7c; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; width: fit-content; margin-top: 1.5rem;">Till receptet</span>
                 </div>
             </a>`;
       
@@ -1047,7 +1051,7 @@ ${(() => {
                 <div class="news-content" style="padding: 2rem; display: flex; flex-direction: column; flex-grow: 1;">
                     <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: #000;">${r.title}</h3>
                     <p style="color: #555; margin-bottom: 2rem; flex-grow: 1; line-height: 1.6;">${r.description || ''}</p>
-                    <span class="btn" style="background: #64b000; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; margin-top: auto;">Till receptet</span>
+                    <span class="btn" style="background: #a3cb7c; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; width: 100%; text-align: center; font-weight: bold; margin-top: auto;">Till receptet</span>
                 </div>
             </a>\n`;
       }
@@ -1067,7 +1071,7 @@ ${(() => {
                 </div>
                 <h3 style="font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">Inga recept publicerade just nu</h3>
                 <p style="font-size: 1.05rem; color: #64748b; max-width: 500px; margin: 0 auto 1.5rem; line-height: 1.6;">Vi fyller snart på med läckra och autentiska recept från Mellanöstern. Håll utkik!</p>
-                <a href="produkter" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #64b000; color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.95rem;">Utforska våra produkter</a>
+                <a href="produkter" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #a3cb7c; color: #fff; padding: 12px 24px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.95rem;">Utforska våra produkter</a>
             </div>\n`;
       const gridRegex = /(<div class="news-grid-layout"[^>]*>)[\s\S]*?(<\/div>\s*<\/div>\s*<\/main>)/i;
       if (gridRegex.test(receptHtml)) {
@@ -1163,6 +1167,8 @@ ${(() => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
     <title>${r.title} | Mathörnet Recept</title>
     <meta name="description" content="Laga ${r.title}. ${r.prepTime ? 'Tid: ' + r.prepTime : ''}">
     <meta property="og:title" content="${r.title} | Mathörnet Recept">
@@ -1180,14 +1186,14 @@ ${(() => {
         .ingredient-checkbox { display: flex; align-items: flex-start; gap: 1rem; cursor: pointer; user-select: none; }
         .ingredient-checkbox input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
         .checkmark { margin-top: 2px; height: 22px; width: 22px; background-color: #fff; border: 2px solid #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; }
-        .ingredient-checkbox:hover input ~ .checkmark { border-color: #64b000; }
-        .ingredient-checkbox input:checked ~ .checkmark { background-color: #64b000; border-color: #64b000; }
+        .ingredient-checkbox:hover input ~ .checkmark { border-color: #a3cb7c; }
+        .ingredient-checkbox input:checked ~ .checkmark { background-color: #a3cb7c; border-color: #a3cb7c; }
         .checkmark:after { content: ""; position: absolute; display: none; width: 5px; height: 10px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-bottom: 2px; }
         .ingredient-checkbox input:checked ~ .checkmark:after { display: block; }
         .ingredient-text { line-height: 1.4; transition: color 0.2s; }
         .ingredient-checkbox input:checked ~ .ingredient-text { color: #aaa; text-decoration: line-through; }
         .instruction-step { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
-        .step-number { flex-shrink: 0; width: 44px; height: 44px; background: #f0f7e6; color: #64b000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; font-family: 'Outfit', sans-serif; }
+        .step-number { flex-shrink: 0; width: 44px; height: 44px; background: #f0f7e6; color: #a3cb7c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; font-family: 'Outfit', sans-serif; }
         .step-text { font-size: 1.15rem; line-height: 1.7; color: #333; padding-top: 0.4rem; }
     </style>
 </head>
@@ -1231,7 +1237,7 @@ ${(() => {
                     
                     <!-- INGREDIENSER -->
                     <aside style="flex: 1; min-width: 300px; max-width: 400px; background: #fff; padding: 2.5rem; border-radius: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); height: fit-content;">
-                        <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: #111; margin-bottom: 2rem; border-bottom: 2px solid #64b000; padding-bottom: 0.8rem;">Ingredienser</h2>
+                        <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: #111; margin-bottom: 2rem; border-bottom: 2px solid #a3cb7c; padding-bottom: 0.8rem;">Ingredienser</h2>
                         <ul class="ingredients-list">
 ${ingBlocksHtml}
                         </ul>
@@ -1246,7 +1252,7 @@ ${instBlocksHtml}
                 </div>
                 
                 <div style="margin-top: 1rem; text-align: center; width: 100%;">
-                    <a href="recept" class="btn btn-primary" style="background: #64b000; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">&larr; Tillbaka till alla recept</a>
+                    <a href="recept" class="btn btn-primary" style="background: #a3cb7c; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">&larr; Tillbaka till alla recept</a>
                 </div>
             </div>
         </article>

@@ -1,4 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Header color transition on scroll (green at top, translucent white when scrolled)
+    const mainHeader = document.querySelector('.main-header');
+    if (mainHeader) {
+        const updateHeaderOnScroll = () => {
+            if (window.scrollY > 10) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        };
+        updateHeaderOnScroll();
+        window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+    }
+
     const searchBtn = document.querySelector('.search-btn');
     const searchDropdown = document.querySelector('.search-dropdown');
     const searchInput = document.getElementById('search-input');

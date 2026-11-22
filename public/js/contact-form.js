@@ -11,16 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
       : 'Vi har tagit emot din förfrågan och hör av oss inom 24 timmar.';
 
     form.innerHTML = `
-      <div class="contact-thank-you" style="text-align: center; padding: 2.5rem 1.5rem;">
-        <div style="width: 64px; height: 64px; border-radius: 50%; background: #f0fdf4; border: 1px solid #bbf7d0; color: #64b000; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+      <div class="contact-thank-you" style="text-align: center; padding: clamp(1.25rem, 4vw, 2.5rem) clamp(0.5rem, 3vw, 1.5rem);">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: #f0fdf4; border: 1px solid #bbf7d0; color: #a3cb7c; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <h2 style="font-size: 1.85rem; font-weight: 800; color: #111827; margin-bottom: 0.75rem; letter-spacing: -0.02em;">${title}</h2>
-        <p style="font-size: 1.05rem; color: #4b5563; max-width: 420px; margin: 0 auto 2rem auto; line-height: 1.6;">${body}</p>
+        <h2 style="font-size: clamp(1.35rem, 5vw, 1.85rem); font-weight: 800; color: #111827; margin-bottom: 0.75rem; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance;">${title}</h2>
+        <p style="font-size: 1rem; color: #4b5563; max-width: 420px; margin: 0 auto 2rem auto; line-height: 1.6; text-wrap: balance;">${body}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
-          <a href="/" style="display: inline-flex; align-items: center; justify-content: center; background: #64b000; color: #ffffff; padding: 0.85rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none;">Tillbaka till startsidan</a>
+          <a href="/" style="display: inline-flex; align-items: center; justify-content: center; background: #a3cb7c; color: #ffffff; padding: 0.85rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none;">Tillbaka till startsidan</a>
           <button type="button" class="reset-contact-form-btn" style="display: inline-flex; align-items: center; justify-content: center; background: #f3f4f6; color: #111827; padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; border: 1px solid #e5e7eb; cursor: pointer;">Skicka ett nytt meddelande</button>
         </div>
       </div>

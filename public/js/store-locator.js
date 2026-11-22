@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mathornetIcon = L.divIcon({
         className: '',
         html: `<div style="background-color: white; border-radius: 12px; padding: 4px 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: inline-flex; align-items: center; justify-content: center;">
-                   <img src="img/mathörnet logo.png" style="width: 65px; height: auto; display: block;" alt="Mathörnet">
+                   <img src="img/mathornet_logo_ny_transparent.png" style="width: 65px; height: auto; display: block;" alt="Mathörnet">
                </div>`,
         iconSize: [81, 32],
         iconAnchor: [40, 16],
