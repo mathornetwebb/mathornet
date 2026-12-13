@@ -721,6 +721,25 @@ ul {
     fill: #FAF8F5;
 }
 
+.retailers-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 3.5rem 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.retailers-logo-grid img {
+    height: 76px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
 .brands-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -2416,16 +2435,16 @@ body {
         width: 100% !important;
     }
     
-    .retailers-gallery div[style*="display: flex"] {
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 1rem !important;
-        padding: 0 !important;
+    .retailers-logo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 2rem 1.5rem !important;
+        max-width: 400px !important;
+        padding: 0 0.5rem !important;
     }
-    .retailers-gallery img {
-        height: 35px !important;
-        max-width: 45% !important;
+    .retailers-gallery .retailers-logo-grid img {
+        height: 44px !important;
+        max-width: 135px !important;
+        width: auto !important;
         object-fit: contain !important;
     }
     
