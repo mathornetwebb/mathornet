@@ -722,14 +722,21 @@ ul {
 }
 
 .retailers-logo-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    justify-items: center;
-    gap: 3.5rem 4rem;
-    max-width: 1000px;
+    gap: 3.25rem 3rem;
+    max-width: 1020px;
     margin: 0 auto;
     width: 100%;
+}
+
+.retailer-logo-item {
+    flex: 0 0 calc(25% - 2.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .retailers-logo-grid img {
@@ -2436,10 +2443,12 @@ body {
     }
     
     .retailers-logo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 2rem 1.5rem !important;
+        gap: 2rem 1.25rem !important;
         max-width: 400px !important;
         padding: 0 0.5rem !important;
+    }
+    .retailer-logo-item {
+        flex: 0 0 calc(50% - 0.65rem) !important;
     }
     .retailers-gallery .retailers-logo-grid img {
         height: 44px !important;
